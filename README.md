@@ -1,0 +1,37 @@
+# Claude Code Course: Skills, MCP, Hooks & Agent Teams
+
+Code, prompts, exercises and templates for the Udemy course **Claude Code Course: Skills, MCP, Hooks & Agent Teams (2027)**.
+
+> Work in progress. Content is added section by section before the course is published.
+
+## What you will find here
+
+| Folder | Contents |
+|---|---|
+| `taskflow/` | TaskFlow, the TypeScript API you build and extend throughout the course |
+| `prompts/` | Every prompt typed in the lectures, as text, one file per lecture |
+| `exercises/` | The 8 graded exercises: statement, starting point and how to check your work |
+| `templates/` | The template pack: CLAUDE.md files, security profiles, skills, hooks, subagents, MCP server, GitHub Actions workflows and the team plugin |
+| `checklists/` | The Claude Code checklist and the legacy-project takeover checklist |
+
+## How to follow along
+
+Each lecture has a git tag, so you can start any lecture from exactly the same code as the video:
+
+```bash
+git clone https://github.com/DreamInAccolade/claude-code-course.git
+cd claude-code-course
+git checkout <lecture-tag>
+```
+
+Solutions to the exercises are on the `solutions` branch.
+
+## Requirements
+
+- Claude Code 2.1 or later, with a Claude Pro plan or higher
+- Node.js LTS, Git and Docker
+- Windows (native or WSL2), macOS or Linux
+
+## License
+
+MIT, see `LICENSE`.
