@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "taskflow": {
+      "command": "node",
+      "args": ["${CLAUDE_PROJECT_DIR}/tools/taskflow-mcp/dist/index.js"],
+      "env": {
+        "TASKFLOW_API_URL": "${user_config.api_url}",
+        "TASKFLOW_API_TOKEN": "${user_config.api_token}"
+      }
+    }
+  }
+}

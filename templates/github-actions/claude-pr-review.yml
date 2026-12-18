@@ -1,0 +1,46 @@
+# Claude reviews every pull request and posts inline comments.
+# Copy to .github/workflows/claude-pr-review.yml
+#
+# Setup (once): install the Claude GitHub App on the repo (run /install-github-app
+# in Claude Code), then add ONE repository secret:
+#   ANTHROPIC_API_KEY        - Claude API key (API billing), or
+#   CLAUDE_CODE_OAUTH_TOKEN  - from `claude setup-token` (Claude subscription);
+#                              then swap the anthropic_api_key line below.
+# Review rules come from CLAUDE.md and .claude/skills/review-pr/SKILL.md in the repo.
+name: Claude PR review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+# One review per PR at a time; a new push cancels the outdated run.
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Skip drafts, and fork PRs (GitHub withholds secrets from them).
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read        # read the code
+      pull-requests: read   # read the PR; comments are posted through the Claude GitHub App
+      issues: read
+      id-token: write       # OIDC exchange for the Claude GitHub App token
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0    # full history so the skill can diff against the base branch
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: /review-pr ${{ github.event.pull_request.number }}
+          # The inline-comment MCP tool is only started when --allowedTools names it.
+          claude_args: |
+            --max-turns 30
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(git diff:*),Bash(git log:*)"
+            --append-system-prompt "You are running in CI on pull request #${{ github.event.pull_request.number }} of ${{ github.repository }}. Post each Blocking and Should-fix finding as an inline comment on the exact line with mcp__github_inline_comment__create_inline_comment. Then post the verdict and summary once with gh pr comment. If there are no findings, post a one-line approval comment."

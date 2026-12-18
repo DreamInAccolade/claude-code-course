@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(npm run lint *)",
+      "Bash(npm run format *)",
+      "Bash(npm run typecheck *)",
+      "Bash(npm run build *)",
+      "Bash(npm run test *)",
+      "Bash(npm test *)",
+      "Bash(npx vitest *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git stash *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)",
+      "Bash(docker compose ps *)",
+      "Bash(docker compose logs *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(npm install *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm run db:migrate *)",
+      "Bash(docker compose *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)",
+      "Edit(.github/workflows/**)",
+      "Edit(.claude/settings.json)",
+      "Edit(package.json)",
+      "WebFetch"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Read(**/secrets/**)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.npmrc)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(sudo *)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * main)",
+      "Bash(git push * master)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(npm publish *)",
+      "Bash(docker compose down -v *)",
+      "Bash(docker volume rm *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": ["docker *"],
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws", "~/.npmrc"]
+    },
+    "network": {
+      "allowedDomains": ["registry.npmjs.org", "github.com", "*.github.com", "*.githubusercontent.com"]
+    }
+  },
+  "env": {
+    "CLAUDE_STOP_TEST_CMD": "npm test --silent",
+    "CLAUDE_PROTECTED_BRANCHES": "main"
+  }
+}

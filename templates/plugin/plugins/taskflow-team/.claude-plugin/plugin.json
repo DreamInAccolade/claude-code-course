@@ -1,0 +1,23 @@
+{
+  "name": "taskflow-team",
+  "displayName": "TaskFlow Team",
+  "version": "1.0.0",
+  "description": "Team toolkit for the TaskFlow API: review, endpoint, test and CI-fix skills, reviewer and test-writer agents, safety hooks, and the TaskFlow MCP server",
+  "author": { "name": "TaskFlow Team" },
+  "license": "MIT",
+  "keywords": ["taskflow", "fastify", "code-review", "testing", "hooks", "mcp"],
+  "userConfig": {
+    "api_url": {
+      "type": "string",
+      "title": "TaskFlow API URL",
+      "description": "Base URL the TaskFlow MCP server calls, e.g. http://localhost:3000",
+      "default": "http://localhost:3000"
+    },
+    "api_token": {
+      "type": "string",
+      "title": "TaskFlow API token",
+      "description": "Optional bearer token for the TaskFlow API. Stored in the system credential store.",
+      "sensitive": true
+    }
+  }
+}
