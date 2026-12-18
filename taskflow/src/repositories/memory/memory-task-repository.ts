@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { NewTask, Task, TaskChanges, TaskFilter } from '../types.js';
-import type { TaskRepository } from './task-repository.js';
+import type { NewTask, Task, TaskChanges, TaskFilter } from '../../domain/task.js';
+import type { TaskRepository } from '../task-repository.js';
 
 /** In-memory storage: used by the tests and when DATABASE_URL is not set. */
 export class MemoryTaskRepository implements TaskRepository {

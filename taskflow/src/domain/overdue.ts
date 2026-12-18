@@ -1,4 +1,4 @@
-import type { Task } from './types.js';
+import type { Task } from './task.js';
 
 /** Today's date as YYYY-MM-DD (UTC), the same format as Task.dueDate. */
 export const today = (now: Date = new Date()): string => now.toISOString().slice(0, 10);

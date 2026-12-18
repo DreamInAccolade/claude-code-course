@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { isOverdue } from '../src/overdue.js';
-import { testApp } from './helpers.js';
+import { isOverdue } from '../../src/domain/overdue.js';
+import { testApp } from '../support/test-app.js';
 
-// The test clock in helpers.ts is 15 March 2027.
+// The test clock in test/support/test-app.ts is 15 March 2027.
 const TODAY = '2027-03-15';
 
 describe('isOverdue', () => {

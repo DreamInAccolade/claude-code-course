@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import { testApp } from './helpers.js';
+import { testApp } from '../support/test-app.js';
 
 let app: FastifyInstance;
 

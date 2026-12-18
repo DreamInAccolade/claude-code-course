@@ -1,36 +1,7 @@
-import pg from 'pg';
-import type { NewTask, Task, TaskChanges, TaskFilter } from '../types.js';
-import type { TaskRepository } from './task-repository.js';
-
-interface TaskRow {
-  id: string;
-  title: string;
-  description: string;
-  status: Task['status'];
-  priority: Task['priority'];
-  due_date: Date | null;
-  created_at: Date;
-  updated_at: Date;
-}
-
-const toTask = (row: TaskRow): Task => ({
-  id: row.id,
-  title: row.title,
-  description: row.description,
-  status: row.status,
-  priority: row.priority,
-  dueDate: row.due_date ? row.due_date.toISOString().slice(0, 10) : null,
-  createdAt: row.created_at.toISOString(),
-  updatedAt: row.updated_at.toISOString(),
-});
-
-const COLUMNS: Record<keyof TaskChanges, string> = {
-  title: 'title',
-  description: 'description',
-  status: 'status',
-  priority: 'priority',
-  dueDate: 'due_date',
-};
+import type pg from 'pg';
+import type { NewTask, Task, TaskChanges, TaskFilter } from '../../domain/task.js';
+import type { TaskRepository } from '../task-repository.js';
+import { TASK_COLUMNS, toTask, type TaskRow } from './task-row.js';
 
 /** Postgres storage, used when DATABASE_URL is set (see docker-compose.yml). */
 export class PostgresTaskRepository implements TaskRepository {
@@ -69,9 +40,9 @@ export class PostgresTaskRepository implements TaskRepository {
   async update(id: string, changes: TaskChanges): Promise<Task | undefined> {
     const sets: string[] = [];
     const values: unknown[] = [];
-    for (const [key, column] of Object.entries(COLUMNS) as [keyof TaskChanges, string][]) {
-      if (changes[key] !== undefined) {
-        values.push(changes[key]);
+    for (const [field, column] of Object.entries(TASK_COLUMNS) as [keyof TaskChanges, string][]) {
+      if (changes[field] !== undefined) {
+        values.push(changes[field]);
         sets.push(`${column} = $${values.length}`);
       }
     }

@@ -32,6 +32,30 @@ DATABASE_URL=postgres://taskflow:taskflow@localhost:5432/taskflow npm run dev
 
 `status` is `todo`, `in_progress` or `done`. `priority` is `low`, `medium` or `high`.
 
+## Project structure
+
+```
+src/
+  app.ts                      builds the Fastify app (storage and clock injected)
+  server.ts                   entry point: config, storage, listen
+  config/env.ts               reads PORT and DATABASE_URL
+  domain/task.ts              Task types, statuses and priorities
+  domain/overdue.ts           business rule: when is a task overdue
+  repositories/
+    task-repository.ts        the storage interface the routes use
+    memory/                   in-memory storage (tests, no database)
+    postgres/                 Postgres storage, row type and mapping, pool
+  routes/
+    health.routes.ts          GET /health
+    tasks/task.routes.ts      /tasks endpoints
+    tasks/task.schemas.ts     JSON schemas that validate requests
+test/
+  support/test-app.ts         app on in-memory storage with a fixed clock
+  domain/                     unit tests of business rules
+  routes/                     HTTP tests with app.inject()
+migrations/                   numbered SQL files, applied by scripts/migrate.ts
+```
+
 ## Scripts
 
 `npm run lint`, `npm run format`, `npm run typecheck`, `npm run build`, `npm run db:migrate`.

@@ -1,0 +1,50 @@
+import type { FastifyInstance } from 'fastify';
+import { isOverdue, today } from '../../domain/overdue.js';
+import type { NewTask, TaskChanges, TaskFilter } from '../../domain/task.js';
+import type { TaskRepository } from '../../repositories/task-repository.js';
+import { createBody, idParams, listQuery, updateBody } from './task.schemas.js';
+
+export interface TaskRoutesOptions {
+  repo: TaskRepository;
+  now?: () => Date;
+}
+
+interface ListQuery extends TaskFilter {
+  overdue?: boolean;
+}
+
+const notFound = { error: 'Task not found' };
+
+export async function taskRoutes(app: FastifyInstance, { repo, now = () => new Date() }: TaskRoutesOptions) {
+  app.get<{ Querystring: ListQuery }>('/tasks', { schema: { querystring: listQuery } }, async (request) => {
+    const { overdue, ...filter } = request.query;
+    const tasks = await repo.list(filter);
+    if (overdue === undefined) return tasks;
+    const date = today(now());
+    return tasks.filter((task) => isOverdue(task, date) === overdue);
+  });
+
+  app.get<{ Params: { id: string } }>('/tasks/:id', { schema: { params: idParams } }, async (request, reply) => {
+    const task = await repo.get(request.params.id);
+    return task ?? reply.code(404).send(notFound);
+  });
+
+  app.post<{ Body: NewTask }>('/tasks', { schema: { body: createBody } }, async (request, reply) => {
+    const task = await repo.create(request.body);
+    return reply.code(201).send(task);
+  });
+
+  app.patch<{ Params: { id: string }; Body: TaskChanges }>(
+    '/tasks/:id',
+    { schema: { params: idParams, body: updateBody } },
+    async (request, reply) => {
+      const task = await repo.update(request.params.id, request.body);
+      return task ?? reply.code(404).send(notFound);
+    },
+  );
+
+  app.delete<{ Params: { id: string } }>('/tasks/:id', { schema: { params: idParams } }, async (request, reply) => {
+    const removed = await repo.remove(request.params.id);
+    return removed ? reply.code(204).send() : reply.code(404).send(notFound);
+  });
+}

@@ -1,15 +1,17 @@
 import Fastify, { type FastifyServerOptions } from 'fastify';
 import type { TaskRepository } from './repositories/task-repository.js';
-import { taskRoutes } from './routes/tasks.js';
+import { healthRoutes } from './routes/health.routes.js';
+import { taskRoutes } from './routes/tasks/task.routes.js';
 
 export interface AppOptions extends FastifyServerOptions {
   repo: TaskRepository;
   now?: () => Date;
 }
 
+/** Builds the Fastify app. Storage and clock are injected, so tests can replace them. */
 export function buildApp({ repo, now, ...fastifyOptions }: AppOptions) {
   const app = Fastify(fastifyOptions);
-  app.get('/health', async () => ({ status: 'ok' }));
+  app.register(healthRoutes);
   app.register(taskRoutes, { repo, now });
   return app;
 }

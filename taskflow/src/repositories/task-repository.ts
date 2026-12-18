@@ -1,4 +1,4 @@
-import type { NewTask, Task, TaskChanges, TaskFilter } from '../types.js';
+import type { NewTask, Task, TaskChanges, TaskFilter } from '../domain/task.js';
 
 /** Storage for tasks. The API only talks to this interface. */
 export interface TaskRepository {
