@@ -2,18 +2,31 @@
 
 Example: `POST /tasks/:id/complete` marks a task done. It is idempotent: completing
 a done task returns it unchanged. This is written against TaskFlow's real code
-(`src/routes/tasks.ts`, `TaskRepository`, `test/helpers.ts`). In another project,
-copy the shape and use that project's helpers.
+(`src/routes/tasks/task.routes.ts`, `src/routes/tasks/task.schemas.ts`,
+`TaskRepository`, `test/support/test-app.ts`). In another project, copy the shape
+and use that project's helpers.
 
 TaskFlow's layering: routes talk only to the `TaskRepository` interface
 (`src/repositories/task-repository.ts`). There is no service layer and no
-`http-errors`. Errors are sent as `reply.code(404).send({ error: '...' })`, and
-Fastify's JSON schema validation produces the 400s.
+`http-errors`. Request schemas live in `task.schemas.ts`, not in the routes file,
+and Fastify's validation against them produces the 400s. A 404 sends the
+`notFound` body (`{ error: 'Task not found' }`) defined in the routes file.
 
-## Route: add inside `taskRoutes` in `src/routes/tasks.ts`
+## Schema: `src/routes/tasks/task.schemas.ts`
 
-Reuse the `idParams` schema and `repo` that are already in that file. Put the new
-route after the `DELETE /tasks/:id` handler.
+Nothing to add. The endpoint only takes an `:id`, and `idParams` already validates
+it as a UUID and is already imported in `task.routes.ts`:
+
+```ts
+import { createBody, idParams, listQuery, updateBody } from './task.schemas.js';
+```
+
+An endpoint with a body or query string gets its own exported schema in
+`task.schemas.ts` (next to `createBody` and `updateBody`), imported the same way.
+
+## Route: add inside `taskRoutes` in `src/routes/tasks/task.routes.ts`
+
+Put it after the `DELETE /tasks/:id` handler.
 
 ```ts
   app.post<{ Params: { id: string } }>(
@@ -21,7 +34,7 @@ route after the `DELETE /tasks/:id` handler.
     { schema: { params: idParams } },
     async (request, reply) => {
       const task = await repo.get(request.params.id);
-      if (!task) return reply.code(404).send({ error: 'Task not found' });
+      if (!task) return reply.code(404).send(notFound);
       if (task.status === 'done') return task; // idempotent
       return repo.update(task.id, { status: 'done' });
     },
@@ -30,15 +43,16 @@ route after the `DELETE /tasks/:id` handler.
 
 This needs no repository change, because `repo.update` already exists for both the
 in-memory and the Postgres stores. A new field would be different. For example, a
-`completedAt` timestamp would need a migration, a `Task` type change in
-`src/types.ts`, and a change to both repositories.
+`completedAt` timestamp would need a migration, a change to `Task` in
+`src/domain/task.ts`, a column in `src/repositories/postgres/task-row.ts`, and
+changes to both repositories (`memory/` and `postgres/`).
 
-## Test: `test/tasks.complete.test.ts`
+## Test: `test/routes/task-complete.test.ts`
 
 ```ts
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { FastifyInstance } from 'fastify';
-import { testApp } from './helpers.js';
+import { testApp } from '../support/test-app.js';
 
 let app: FastifyInstance;
 

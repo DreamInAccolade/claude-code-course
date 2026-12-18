@@ -49,7 +49,7 @@ Work through it top to bottom for a new repository; use the last two sections ev
 ## 7. Every task
 - [ ] Start on a feature branch, not `main`
 - [ ] Plan first for anything over ~30 minutes (Plan mode, `Shift+Tab`)
-- [ ] Give the goal, the constraints, and how to verify ("tests in test/tasks.test.ts must pass")
+- [ ] Give the goal, the constraints, and how to verify ("tests in test/routes/tasks.test.ts must pass")
 - [ ] Point at files with `@path` instead of describing them
 - [ ] One task per session; `/clear` between unrelated tasks
 - [ ] Watch context with `/context`; compact or clear before it gets full

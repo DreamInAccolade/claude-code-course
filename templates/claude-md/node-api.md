@@ -10,27 +10,27 @@ REST API for team task management. TypeScript on Node.js 22+, Fastify 5, Vitest,
 ## Commands
 <!-- Exact commands, so Claude runs these instead of inventing `npx jest` or `yarn test`. -->
 - `npm run dev` - start the API with reload on http://localhost:3000 (in-memory store without `DATABASE_URL`)
-- `npm test` - Vitest, all tests, no database needed. One file: `npx vitest run test/tasks.test.ts`
+- `npm test` - Vitest, all tests, no database needed. One file: `npx vitest run test/routes/tasks.test.ts`
 - `npm run lint` / `npm run format` / `npm run typecheck` - must all pass before a commit
 - `npm run db:up` then `npm run db:migrate` - start Postgres and apply migrations
 - `npm run build` - compile to `dist/`
 
 ## Layout
 <!-- Where things live. Saves a round of Glob/Grep on every task. -->
-- `src/app.ts` - `buildApp({ repo, now })`; registers the route plugins
-- `src/routes/tasks.ts` - all `/tasks` routes with their JSON schemas
-- `src/repositories/` - `TaskRepository` interface, plus memory and Postgres implementations
-- `src/types.ts` - `Task`, `NewTask`, `TaskChanges` and the status/priority enums
+- `src/app.ts` - `buildApp({ repo, now })`; registers the route plugins. `src/server.ts` + `src/config/env.ts` start it
+- `src/domain/` - `task.ts` (types, statuses, priorities) and business rules (`overdue.ts`); no Fastify here
+- `src/routes/tasks/` - `task.routes.ts` (handlers) and `task.schemas.ts` (request JSON schemas)
+- `src/repositories/` - `task-repository.ts` interface; `memory/` and `postgres/` (row type in `task-row.ts`)
 - `migrations/` - numbered SQL files `NNN_description.sql`, applied by `scripts/migrate.ts`
-- `test/` - Vitest tests, plus `test/helpers.ts` with `testApp()`
+- `test/` - `domain/` unit tests, `routes/` HTTP tests, `support/test-app.ts` with `testApp()`
 
 ## Conventions
 <!-- Only rules that differ from defaults or that Claude got wrong before. -->
 - ESM only (`import`/`export`), `.js` extensions in relative imports
-- Validate params, query and body with a JSON schema on the route (Fastify `schema`); that gives the 400s
+- Validate params, query and body with JSON schemas from `task.schemas.ts` (Fastify `schema`); that gives the 400s
 - Routes talk only to `TaskRepository`, never to `pg` directly; a new storage method goes in both repositories
-- Errors: `return reply.code(404).send({ error: 'Task not found' })`; no error libraries
-- Responses use camelCase; DB columns use snake_case; map in the Postgres repository
+- Errors: `return task ?? reply.code(404).send(notFound)` (`{ error: 'Task not found' }`); no error libraries
+- Responses use camelCase; DB columns use snake_case; map in `src/repositories/postgres/`
 - No `any`. Prefer `unknown` + narrowing
 - Parameterized SQL only (`$1`, `$2`); never build SQL values with string templates
 
@@ -40,8 +40,8 @@ REST API for team task management. TypeScript on Node.js 22+, Fastify 5, Vitest,
 - Every migration must be safe to run on a table with data (defaults for new NOT NULL columns)
 
 ## Testing
-- Write or update a test for every behaviour change, in the matching `test/` file
-- Use `testApp()` from `test/helpers.ts` (in-memory store, fixed clock) and `app.inject()`; no real HTTP ports
+- Write or update a test for every behaviour change, in the matching `test/domain/` or `test/routes/` file
+- Use `testApp()` from `test/support/test-app.ts` (in-memory store, fixed clock) and `app.inject()`; no real HTTP ports
 - Tests must not depend on order; each test creates its own data
 
 ## Workflow

@@ -82,7 +82,7 @@ t "non-migration file allowed"    $H 0 none '' "$(pre Edit "{\"file_path\":\"$SB
 H=stop-until-tests-pass
 stop() { printf '{"session_id":"t","cwd":"%s","hook_event_name":"Stop","stop_hook_active":%s,"last_assistant_message":"done"}' "$1" "$2"; }
 t "stop_hook_active=true lets Claude stop" $H 0 none '' "$(stop "$SB" true)" CLAUDE_STOP_TEST_CMD="exit 1"
-t "failing tests block the stop" $H 0 out '"decision":"block"' "$(stop "$SB" false)" CLAUDE_STOP_TEST_CMD="echo 'FAIL test/tasks.test.ts > \"quoted\"'; exit 1"
+t "failing tests block the stop" $H 0 out '"decision":"block"' "$(stop "$SB" false)" CLAUDE_STOP_TEST_CMD="echo 'FAIL test/routes/tasks.test.ts > \"quoted\"'; exit 1"
 t "block output is valid JSON"   $H 0 out '"reason":"Tests fail' "$(stop "$SB" false)" CLAUDE_STOP_TEST_CMD="printf 'a\tb\\\\c\n'; exit 3"
 if stop "$SB" false | CLAUDE_PROJECT_DIR="$SB" CLAUDE_STOP_TEST_CMD="printf 'x\"y\tz\\\\w\r\n'; exit 1" bash "$HOOKS/$H/$H.sh" \
    | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);process.exit(o.decision==="block"?0:1)})' 2>/dev/null; then

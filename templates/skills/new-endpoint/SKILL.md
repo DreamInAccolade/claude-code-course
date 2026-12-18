@@ -15,7 +15,7 @@ Request: $ARGUMENTS
 Find the closest existing endpoint (same resource, or same HTTP method) and
 copy its structure. Read, in this order:
 
-1. The route file and how it is registered (e.g. `src/routes/*.ts` and `src/app.ts`)
+1. The route file, its request schemas and how it is registered (e.g. `src/routes/**` and `src/app.ts`)
 2. The service, repository or DB layer it calls (whatever the project has)
 3. Its tests and test helpers
 4. The latest file in `migrations/` if the change needs schema changes
