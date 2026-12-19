@@ -47,7 +47,8 @@ REST API for team task management. TypeScript on Node.js 22+, Fastify 5, Vitest,
 ## Workflow
 <!-- Guard rails that also exist as hooks/permissions; stating them saves a blocked attempt. -->
 - Work on a feature branch, never on `main`
-- Before saying you are done: `npm run lint && npm run typecheck && npm test`
+- Commit messages follow Conventional Commits: `feat(tasks): add assignee filter`, `fix(overdue): ...`
+- Before saying you are done: `npm run format && npm run lint && npm run typecheck && npm test`
 - Do not read `.env`; the variable names are in `.env.example`
 - Ask before adding a dependency
 
