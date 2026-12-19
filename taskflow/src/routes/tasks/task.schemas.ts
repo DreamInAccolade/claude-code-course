@@ -23,7 +23,7 @@ export const listQuery = {
     priority: taskProperties.priority,
     overdue: { type: 'boolean' },
     q: { type: 'string', minLength: 1, maxLength: 200 },
-    limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
+    limit: { type: 'integer', minimum: 1, maximum: 1000, default: 20 },
     offset: { type: 'integer', minimum: 0, default: 0 },
   },
 } as const;
