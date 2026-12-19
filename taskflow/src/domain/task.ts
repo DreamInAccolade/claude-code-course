@@ -28,4 +28,6 @@ export type TaskChanges = Partial<NewTask>;
 export interface TaskFilter {
   status?: TaskStatus;
   priority?: TaskPriority;
+  /** Text the title must contain, case-insensitive. */
+  q?: string;
 }

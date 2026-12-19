@@ -1,6 +1,6 @@
 ---
 paths:
-  - "migrations/**/*.sql"
+  - 'migrations/**/*.sql'
 ---
 
 # Migration rules

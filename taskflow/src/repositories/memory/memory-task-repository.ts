@@ -9,9 +9,11 @@ export class MemoryTaskRepository implements TaskRepository {
   constructor(private readonly now: () => Date = () => new Date()) {}
 
   async list(filter: TaskFilter = {}): Promise<Task[]> {
+    const q = filter.q?.toLowerCase();
     return [...this.tasks.values()]
       .filter((task) => !filter.status || task.status === filter.status)
       .filter((task) => !filter.priority || task.priority === filter.priority)
+      .filter((task) => !q || task.title.toLowerCase().includes(q))
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
 

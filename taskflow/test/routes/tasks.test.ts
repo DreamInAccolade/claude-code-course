@@ -58,6 +58,38 @@ describe('GET /tasks', () => {
     const todoHigh = await app.inject({ method: 'GET', url: '/tasks?status=todo&priority=high' });
     expect(todoHigh.json().map((t: { title: string }) => t.title)).toEqual(['b']);
   });
+
+  const titles = async (url: string) =>
+    (await app.inject({ method: 'GET', url })).json().map((t: { title: string }) => t.title);
+
+  it('searches the title with q, case-insensitive', async () => {
+    await create({ title: 'Write the REPORT' });
+    await create({ title: 'Quarterly report' });
+    await create({ title: 'Call the client', description: 'about the report' });
+
+    expect(await titles('/tasks?q=report')).toEqual(['Write the REPORT', 'Quarterly report']);
+    expect(await titles('/tasks?q=RePoRt')).toEqual(['Write the REPORT', 'Quarterly report']);
+  });
+
+  it('combines q with status', async () => {
+    await create({ title: 'Draft report', status: 'todo' });
+    await create({ title: 'Final report', status: 'done' });
+    await create({ title: 'Call the client', status: 'done' });
+
+    expect(await titles('/tasks?q=report&status=done')).toEqual(['Final report']);
+  });
+
+  it('treats % in q as an ordinary character', async () => {
+    await create({ title: '100% done' });
+    await create({ title: 'Half done' });
+
+    expect(await titles('/tasks?q=%25')).toEqual(['100% done']);
+  });
+
+  it('rejects an empty q', async () => {
+    const res = await app.inject({ method: 'GET', url: '/tasks?q=' });
+    expect(res.statusCode).toBe(400);
+  });
 });
 
 describe('GET /tasks/:id, PATCH and DELETE', () => {

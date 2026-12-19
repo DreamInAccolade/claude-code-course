@@ -22,6 +22,7 @@ export const listQuery = {
     status: taskProperties.status,
     priority: taskProperties.priority,
     overdue: { type: 'boolean' },
+    q: { type: 'string', minLength: 1, maxLength: 200 },
   },
 } as const;
 

@@ -18,6 +18,11 @@ export class PostgresTaskRepository implements TaskRepository {
       values.push(filter.priority);
       where.push(`priority = $${values.length}`);
     }
+    if (filter.q) {
+      // strpos, not ILIKE: % and _ in the search text stay ordinary characters.
+      values.push(filter.q);
+      where.push(`strpos(lower(title), lower($${values.length})) > 0`);
+    }
     const sql = `SELECT * FROM tasks ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY created_at`;
     const { rows } = await this.pool.query<TaskRow>(sql, values);
     return rows.map(toTask);
