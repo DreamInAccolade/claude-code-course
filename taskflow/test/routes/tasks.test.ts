@@ -53,14 +53,17 @@ describe('GET /tasks', () => {
     await create({ title: 'c', status: 'todo', priority: 'low' });
 
     const all = await app.inject({ method: 'GET', url: '/tasks' });
-    expect(all.json()).toHaveLength(3);
+    expect(all.statusCode).toBe(200);
+    expect(all.json().items).toHaveLength(3);
+    expect(all.json().total).toBe(3);
 
     const todoHigh = await app.inject({ method: 'GET', url: '/tasks?status=todo&priority=high' });
-    expect(todoHigh.json().map((t: { title: string }) => t.title)).toEqual(['b']);
+    expect(todoHigh.json().items.map((t: { title: string }) => t.title)).toEqual(['b']);
+    expect(todoHigh.json().total).toBe(1);
   });
 
   const titles = async (url: string) =>
-    (await app.inject({ method: 'GET', url })).json().map((t: { title: string }) => t.title);
+    (await app.inject({ method: 'GET', url })).json().items.map((t: { title: string }) => t.title);
 
   it('searches the title with q, case-insensitive', async () => {
     await create({ title: 'Write the REPORT' });
@@ -90,6 +93,94 @@ describe('GET /tasks', () => {
     const res = await app.inject({ method: 'GET', url: '/tasks?q=' });
     expect(res.statusCode).toBe(400);
   });
+});
+
+describe('GET /tasks pagination', () => {
+  const createMany = async (count: number, body: Record<string, unknown> = {}) => {
+    for (let i = 1; i <= count; i++) await create({ title: `task ${i}`, ...body });
+  };
+
+  const page = async (url: string) => {
+    const res = await app.inject({ method: 'GET', url });
+    const body = res.json() as { items: { title: string }[]; total: number; limit: number; offset: number };
+    return { ...body, titles: body.items.map((t) => t.title) };
+  };
+
+  it('returns the first 20 tasks by default', async () => {
+    await createMany(25);
+
+    const res = await page('/tasks');
+    expect(res.items).toHaveLength(20);
+    expect(res.titles[0]).toBe('task 1');
+    expect(res.titles[19]).toBe('task 20');
+    expect(res).toMatchObject({ total: 25, limit: 20, offset: 0 });
+  });
+
+  it('returns the page selected by limit and offset', async () => {
+    await createMany(5);
+
+    const res = await page('/tasks?limit=2&offset=1');
+    expect(res.titles).toEqual(['task 2', 'task 3']);
+    expect(res).toMatchObject({ total: 5, limit: 2, offset: 1 });
+  });
+
+  it('returns a short last page', async () => {
+    await createMany(5);
+
+    const res = await page('/tasks?limit=2&offset=4');
+    expect(res.titles).toEqual(['task 5']);
+    expect(res.total).toBe(5);
+  });
+
+  it('returns no items when offset is past the end, with the total unchanged', async () => {
+    await createMany(3);
+
+    const res = await page('/tasks?offset=10');
+    expect(res.items).toEqual([]);
+    expect(res).toMatchObject({ total: 3, limit: 20, offset: 10 });
+  });
+
+  it('returns an empty page when there are no tasks', async () => {
+    expect(await page('/tasks')).toMatchObject({ items: [], total: 0, limit: 20, offset: 0 });
+  });
+
+  it('counts the tasks matching status, priority and q in total, not the page', async () => {
+    await createMany(3, { status: 'todo', priority: 'high' });
+    await createMany(2, { status: 'done', priority: 'high' });
+    await create({ title: 'other', status: 'todo', priority: 'low' });
+
+    expect(await page('/tasks?status=todo&limit=1')).toMatchObject({ titles: ['task 1'], total: 4 });
+    expect(await page('/tasks?status=todo&priority=high&limit=1&offset=2')).toMatchObject({
+      titles: ['task 3'],
+      total: 3,
+    });
+    expect(await page('/tasks?q=task&limit=2')).toMatchObject({ titles: ['task 1', 'task 2'], total: 5 });
+  });
+
+  it('counts only the overdue tasks in total when overdue=true', async () => {
+    await create({ title: 'late 1', dueDate: '2027-03-01' });
+    await create({ title: 'later', dueDate: '2027-04-01' });
+    await create({ title: 'late 2', dueDate: '2027-03-10' });
+    await create({ title: 'late 3', dueDate: '2027-03-14' });
+
+    expect(await page('/tasks?overdue=true&limit=1&offset=1')).toMatchObject({ titles: ['late 2'], total: 3 });
+    expect(await page('/tasks?overdue=false&limit=1')).toMatchObject({ titles: ['later'], total: 1 });
+  });
+
+  it('accepts the bounds limit=1 and limit=100', async () => {
+    await createMany(2);
+
+    expect(await page('/tasks?limit=1')).toMatchObject({ titles: ['task 1'], total: 2, limit: 1 });
+    expect(await page('/tasks?limit=100')).toMatchObject({ titles: ['task 1', 'task 2'], total: 2, limit: 100 });
+  });
+
+  it.each(['limit=0', 'limit=101', 'limit=-1', 'limit=abc', 'limit=1.5', 'offset=-1', 'offset=abc', 'offset=1.5'])(
+    'rejects %s',
+    async (query) => {
+      const res = await app.inject({ method: 'GET', url: `/tasks?${query}` });
+      expect(res.statusCode).toBe(400);
+    },
+  );
 });
 
 describe('GET /tasks/:id, PATCH and DELETE', () => {

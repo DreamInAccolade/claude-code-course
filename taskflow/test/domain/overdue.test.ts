@@ -33,7 +33,7 @@ describe('GET /tasks?overdue=true', () => {
     await post({ title: 'late but done', dueDate: '2027-03-01', status: 'done' });
 
     const res = await app.inject({ method: 'GET', url: '/tasks?overdue=true' });
-    expect(res.json().map((t: { title: string }) => t.title)).toEqual(['late']);
+    expect(res.json().items.map((t: { title: string }) => t.title)).toEqual(['late']);
     await app.close();
   });
 });

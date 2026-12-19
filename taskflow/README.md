@@ -21,14 +21,14 @@ DATABASE_URL=postgres://taskflow:taskflow@localhost:5432/taskflow npm run dev
 
 ## API
 
-| Method | Path         | What it does                                                                            |
-| ------ | ------------ | --------------------------------------------------------------------------------------- |
-| GET    | `/health`    | Health check                                                                            |
-| GET    | `/tasks`     | List tasks. Filters: `status`, `priority`, `overdue=true\|false`                        |
-| GET    | `/tasks/:id` | One task                                                                                |
-| POST   | `/tasks`     | Create: `title` (required), `description`, `status`, `priority`, `dueDate` (YYYY-MM-DD) |
-| PATCH  | `/tasks/:id` | Update any of those fields                                                              |
-| DELETE | `/tasks/:id` | Delete                                                                                  |
+| Method | Path         | What it does                                                                                                                                                                                                                        |
+| ------ | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/health`    | Health check                                                                                                                                                                                                                        |
+| GET    | `/tasks`     | List tasks as `{ items, total, limit, offset }`. Filters: `status`, `priority`, `overdue=true\|false`, `q` (title search). Paging: `limit` (1-100, default 20), `offset` (default 0); `total` counts all tasks matching the filters |
+| GET    | `/tasks/:id` | One task                                                                                                                                                                                                                            |
+| POST   | `/tasks`     | Create: `title` (required), `description`, `status`, `priority`, `dueDate` (YYYY-MM-DD)                                                                                                                                             |
+| PATCH  | `/tasks/:id` | Update any of those fields                                                                                                                                                                                                          |
+| DELETE | `/tasks/:id` | Delete                                                                                                                                                                                                                              |
 
 `status` is `todo`, `in_progress` or `done`. `priority` is `low`, `medium` or `high`.
 

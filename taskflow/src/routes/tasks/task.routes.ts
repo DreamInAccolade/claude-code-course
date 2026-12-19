@@ -11,17 +11,23 @@ export interface TaskRoutesOptions {
 
 interface ListQuery extends TaskFilter {
   overdue?: boolean;
+  /** Always set: the schema supplies the defaults. */
+  limit: number;
+  offset: number;
 }
 
 const notFound = { error: 'Task not found' };
 
 export async function taskRoutes(app: FastifyInstance, { repo, now = () => new Date() }: TaskRoutesOptions) {
   app.get<{ Querystring: ListQuery }>('/tasks', { schema: { querystring: listQuery } }, async (request) => {
-    const { overdue, ...filter } = request.query;
-    const tasks = await repo.list(filter);
-    if (overdue === undefined) return tasks;
-    const date = today(now());
-    return tasks.filter((task) => isOverdue(task, date) === overdue);
+    const { overdue, limit, offset, ...filter } = request.query;
+    let tasks = await repo.list(filter);
+    if (overdue !== undefined) {
+      const date = today(now());
+      tasks = tasks.filter((task) => isOverdue(task, date) === overdue);
+    }
+    // Paginated here, after the overdue filter, so total counts every matching task.
+    return { items: tasks.slice(offset, offset + limit), total: tasks.length, limit, offset };
   });
 
   app.get<{ Params: { id: string } }>('/tasks/:id', { schema: { params: idParams } }, async (request, reply) => {

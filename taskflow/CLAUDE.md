@@ -28,6 +28,7 @@ Requests flow routes -> `TaskRepository` interface -> one of two storage impleme
 - `src/repositories/` - `task-repository.ts` is the interface; `memory/` and `postgres/` both implement it, so a new storage method or filter goes in both. Only the memory one is exercised by the tests.
 - Postgres mapping lives in `postgres/task-row.ts`: rows are snake_case with `Date` values, the API's `Task` is camelCase with strings (`dueDate` is `YYYY-MM-DD`, timestamps are ISO). `TASK_COLUMNS` maps each updatable field to its column and drives the dynamic `UPDATE`; add new fields there. SQL values are always parameters (`$1`, `$2`).
 - The `overdue` query filter is not a storage concern: the route lists through the repository with `status`/`priority`, then filters with `isOverdue(task, today(now()))`. Dates are compared as UTC `YYYY-MM-DD` strings.
+- Pagination of `GET /tasks` (`limit`, `offset`) also happens in the route, after the overdue filter, so `total` counts every matching task; the response is `{ items, total, limit, offset }`. The repositories return the full filtered list.
 
 ## Migrations
 
