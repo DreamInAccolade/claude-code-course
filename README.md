@@ -2,8 +2,6 @@
 
 Code, prompts, exercises and templates for the Udemy course **Claude Code Course: Skills, MCP, Hooks & Agent Teams (2027)**.
 
-> Work in progress. Content is added section by section before the course is published.
-
 ## What you will find here
 
 | Folder | Contents |
