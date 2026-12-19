@@ -12,7 +12,7 @@ Code, prompts, exercises and templates for the Udemy course **Claude Code Course
 | `prompts/` | Every prompt typed in the lectures, as text, one file per lecture |
 | `exercises/` | The 8 graded exercises: statement, starting point and how to check your work |
 | `templates/` | The template pack: CLAUDE.md files, security profiles, skills, hooks, subagents, MCP server, GitHub Actions workflows and the team plugin |
-| `checklists/` | The Claude Code checklist and the legacy-project takeover checklist |
+| `checklists/` | The Claude Code checklist, the legacy-project takeover checklist and the install troubleshooting sheet |
 
 ## How to follow along
 
