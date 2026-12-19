@@ -53,5 +53,6 @@ The full prompts are in `prompts/4-4-model-tasks.md`.
 - On small, well-specified tasks in a tidy project, all three models produced correct code.
 - Sonnet was the fastest. Haiku was the cheapest and the slowest. Opus cost about three times Sonnet.
 - Two runs per cell is a small sample: read the order of magnitude, not the decimals.
-- It says nothing about large codebases, vague requests or long sessions, where a stronger model is expected to matter more.
+- It says nothing about large codebases, vague requests or long sessions,
+  where a stronger model is expected to matter more.
 - On a subscription you do not pay per run, but a more expensive model uses your usage limit faster.
