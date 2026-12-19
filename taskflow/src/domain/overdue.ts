@@ -9,5 +9,5 @@ export const today = (now: Date = new Date()): string => now.toISOString().slice
  */
 export function isOverdue(task: Pick<Task, 'dueDate' | 'status'>, todayDate: string): boolean {
   if (!task.dueDate || task.status === 'done') return false;
-  return task.dueDate <= todayDate;
+  return task.dueDate < todayDate;
 }
