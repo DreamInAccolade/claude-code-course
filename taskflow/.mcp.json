@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "claude-code-docs": {
+      "type": "http",
+      "url": "https://code.claude.com/docs/mcp"
+    },
+    "taskflow-tools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp/server.ts"
+      ],
+      "env": {}
+    }
+  }
+}

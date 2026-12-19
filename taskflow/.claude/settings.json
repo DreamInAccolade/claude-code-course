@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm run *)", "PowerShell(npm run *)"],
+    "ask": ["Bash(git commit *)", "PowerShell(git commit *)"],
+    "deny": [
+      "Read(./.env)",
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ]
+  }
+}
