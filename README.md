@@ -10,21 +10,20 @@ Code, prompts, exercises and templates for the Udemy course **Claude Code Course
 |---|---|
 | `taskflow/` | TaskFlow, the TypeScript API you build and extend throughout the course |
 | `prompts/` | Every prompt typed in the lectures, as text, one file per lecture |
-| `exercises/` | The 8 graded exercises: statement, starting point and how to check your work |
+| `exercises/` | The graded exercises: statement, starting point and how to check your work |
 | `templates/` | The template pack: CLAUDE.md files, security profiles, skills, hooks, subagents, MCP server, GitHub Actions workflows and the team plugin |
 | `checklists/` | The Claude Code checklist, the legacy-project takeover checklist and the install troubleshooting sheet |
 
 ## How to follow along
 
-Each lecture has a git tag, so you can start any lecture from exactly the same code as the video:
+When a lecture or an exercise needs a precise starting point, it has a git tag, so you start from exactly the same code as the video:
 
 ```bash
 git clone https://github.com/DreamInAccolade/claude-code-course.git
 cd claude-code-course
-git checkout <lecture-tag>
+git tag                 # list the tags
+git checkout 01-start   # go to one
 ```
-
-Solutions to the exercises are on the `solutions` branch.
 
 ## Requirements
 
