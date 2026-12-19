@@ -1,6 +1,7 @@
 ---
 name: review-pr
-description: Review the changes on the current branch before a pull request. Use when the user asks for a review, or says the work is ready.
+description: Review the changes on the current branch before a pull request.
+  Use when the user asks for a review, or says the work is ready.
 argument-hint: [base-branch]
 allowed-tools: Bash(git diff *), Bash(git log *), PowerShell(git diff *), PowerShell(git log *)
 ---

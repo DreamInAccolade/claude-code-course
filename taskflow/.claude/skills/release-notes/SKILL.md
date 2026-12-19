@@ -1,6 +1,7 @@
 ---
 name: release-notes
-description: Write release notes from the latest commits. Use when the user asks for release notes or a changelog.
+description: Write release notes from the latest commits.
+  Use when the user asks for release notes or a changelog.
 context: fork
 ---
 
