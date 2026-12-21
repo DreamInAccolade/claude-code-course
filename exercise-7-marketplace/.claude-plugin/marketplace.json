@@ -1,0 +1,1 @@
+{"name":"taskflow-tools","description":"TaskFlow team plugins","owner":{"name":"Your team"},"plugins":[{"name":"taskflow-team","source":"./plugins/taskflow-team","description":"TaskFlow team setup"}]}
