@@ -2,3 +2,6 @@ dist
 node_modules
 coverage
 package-lock.json
+# Written by Claude Code, in its own format
+.claude/settings*.json
+.mcp.json
