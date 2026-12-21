@@ -23,7 +23,7 @@ export class PostgresTaskRepository implements TaskRepository {
       values.push(filter.q);
       where.push(`strpos(lower(title), lower($${values.length})) > 0`);
     }
-    const sql = `SELECT * FROM tasks ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY created_at, id`;
+    const sql = `SELECT * FROM tasks ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY ${filter.sort ?? 'created_at, id'}`;
     const { rows } = await this.pool.query<TaskRow>(sql, values);
     return rows.map(toTask);
   }

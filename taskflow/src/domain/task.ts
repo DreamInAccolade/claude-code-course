@@ -30,4 +30,6 @@ export interface TaskFilter {
   priority?: TaskPriority;
   /** Text the title must contain, case-insensitive. */
   q?: string;
+  /** Column to sort by, for example `due_date`. */
+  sort?: string;
 }

@@ -95,6 +95,16 @@ describe('GET /tasks', () => {
   });
 });
 
+describe('GET /tasks sorting', () => {
+  it('sorts by title', async () => {
+    await create({ title: 'b' });
+    await create({ title: 'a' });
+
+    const res = await app.inject({ method: 'GET', url: '/tasks?sort=title' });
+    expect(res.json().items.map((t: { title: string }) => t.title)).toEqual(['a', 'b']);
+  });
+});
+
 describe('GET /tasks pagination', () => {
   const createMany = async (count: number, body: Record<string, unknown> = {}) => {
     for (let i = 1; i <= count; i++) await create({ title: `task ${i}`, ...body });

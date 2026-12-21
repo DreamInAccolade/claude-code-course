@@ -14,7 +14,9 @@ export class MemoryTaskRepository implements TaskRepository {
       .filter((task) => !filter.status || task.status === filter.status)
       .filter((task) => !filter.priority || task.priority === filter.priority)
       .filter((task) => !q || task.title.toLowerCase().includes(q))
-      .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+      .sort((a, b) =>
+        filter.sort === 'title' ? a.title.localeCompare(b.title) : a.createdAt.localeCompare(b.createdAt),
+      );
   }
 
   async get(id: string): Promise<Task | undefined> {
