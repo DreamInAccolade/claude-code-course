@@ -12,6 +12,15 @@
         "mcp/server.ts"
       ],
       "env": {}
+    },
+    "taskflow-db": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "mcp/db.ts"
+      ],
+      "env": {}
     }
   }
 }
