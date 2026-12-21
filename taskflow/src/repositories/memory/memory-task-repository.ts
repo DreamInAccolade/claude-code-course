@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { NewTask, Task, TaskChanges, TaskFilter } from '../../domain/task.js';
-import type { TaskRepository } from '../task-repository.js';
+import type { TaskRepository, TaskUpdate } from '../task-repository.js';
 
 /** In-memory storage: used by the tests and when DATABASE_URL is not set. */
 export class MemoryTaskRepository implements TaskRepository {
@@ -37,7 +37,7 @@ export class MemoryTaskRepository implements TaskRepository {
     return task;
   }
 
-  async update(id: string, changes: TaskChanges): Promise<Task | undefined> {
+  async update(id: string, changes: TaskChanges): Promise<TaskUpdate | undefined> {
     const current = this.tasks.get(id);
     if (!current) return undefined;
     const updated: Task = {
@@ -48,7 +48,7 @@ export class MemoryTaskRepository implements TaskRepository {
       updatedAt: this.now().toISOString(),
     };
     this.tasks.set(id, updated);
-    return updated;
+    return { task: updated, previousStatus: current.status };
   }
 
   async remove(id: string): Promise<boolean> {

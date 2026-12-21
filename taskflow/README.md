@@ -36,7 +36,7 @@ DATABASE_URL=postgres://taskflow:taskflow@localhost:5432/taskflow npm run dev
 
 TaskFlow can tell other tools when a task is done. Set both variables in the environment of the server:
 
-- `WEBHOOK_URLS`: the URLs to notify, comma-separated (`http` or `https`). Not set: no webhooks.
+- `WEBHOOK_URLS`: the URLs to notify, comma-separated (`http` or `https`, without a username or password). Not set: no webhooks.
 - `WEBHOOK_SECRET`: the secret that signs the requests. Required with `WEBHOOK_URLS`; the server does not start without it.
 
 When a PATCH changes a task's status to `done`, each URL receives a `POST` with this JSON body:

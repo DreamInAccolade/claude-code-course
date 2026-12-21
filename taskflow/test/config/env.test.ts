@@ -87,6 +87,21 @@ describe('loadConfig', () => {
       },
     );
 
+    it.each(['https://user:s3cr3t-pw@hooks.example.com/in', 'https://s3cr3t-pw@hooks.example.com/in'])(
+      'rejects credentials in a URL, which fetch refuses, without repeating them: %s',
+      (bad) => {
+        const env = { WEBHOOK_URLS: `https://ok.example.com/a,${bad}`, WEBHOOK_SECRET: 's3cret' };
+        let message = '';
+        try {
+          loadConfig(env);
+        } catch (error) {
+          message = (error as Error).message;
+        }
+        expect(message).toMatch(/WEBHOOK_URLS.*entry 2.*username or password/);
+        expect(message).not.toContain('s3cr3t-pw');
+      },
+    );
+
     it('does not put the URL in the error message', () => {
       const bad = 'ftp://files.example.com/hooks/TOKEN-abc123';
       const env = { WEBHOOK_URLS: `https://ok.example.com/a,${bad}`, WEBHOOK_SECRET: 's3cret' };

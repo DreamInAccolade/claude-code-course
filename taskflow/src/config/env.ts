@@ -28,6 +28,11 @@ function loadWebhooks(env: NodeJS.ProcessEnv): WebhookConfig | undefined {
   urls.forEach((url, index) => {
     // The message gives the position, not the URL: webhook URLs often contain a token.
     if (!isHttpUrl(url)) throw new Error(`Invalid WEBHOOK_URLS: entry ${index + 1} is not an http(s) URL`);
+    if (hasCredentials(url)) {
+      throw new Error(
+        `Invalid WEBHOOK_URLS: entry ${index + 1} contains a username or password, which is not supported`,
+      );
+    }
   });
 
   const secret = env.WEBHOOK_SECRET;
@@ -38,4 +43,10 @@ function loadWebhooks(env: NodeJS.ProcessEnv): WebhookConfig | undefined {
 function isHttpUrl(value: string): boolean {
   const protocol = URL.parse(value)?.protocol;
   return protocol === 'http:' || protocol === 'https:';
+}
+
+/** fetch throws on such a URL, so no webhook would ever be delivered. */
+function hasCredentials(value: string): boolean {
+  const { username, password } = new URL(value);
+  return username !== '' || password !== '';
 }

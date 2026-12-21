@@ -47,13 +47,11 @@ export async function taskRoutes(app: FastifyInstance, { repo, now = () => new D
     '/tasks/:id',
     { schema: { params: idParams, body: updateBody } },
     async (request, reply) => {
-      const { id } = request.params;
-      // The previous status only matters when this update can complete the task.
-      const previous = notifier && request.body.status === 'done' ? await repo.get(id) : undefined;
-      const task = await repo.update(id, request.body);
-      if (!task) return reply.code(404).send(notFound);
+      const update = await repo.update(request.params.id, request.body);
+      if (!update) return reply.code(404).send(notFound);
+      const { task, previousStatus } = update;
       // Not awaited: a slow receiver must not delay the answer.
-      if (previous && isNewlyDone(previous, task)) void notifier?.taskCompleted(task, request.log);
+      if (isNewlyDone({ status: previousStatus }, task)) void notifier?.taskCompleted(task, request.log);
       return task;
     },
   );

@@ -1,5 +1,7 @@
+import { setTimeout } from 'node:timers/promises';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FastifyInstance } from 'fastify';
+import { MemoryTaskRepository } from '../../src/repositories/memory/memory-task-repository.js';
 import { WebhookNotifier, type TaskNotifier } from '../../src/webhooks/webhook-notifier.js';
 import { testApp } from '../support/test-app.js';
 
@@ -9,8 +11,8 @@ afterEach(async () => {
   await app.close();
 });
 
-function setup(notifier?: TaskNotifier) {
-  app = testApp(undefined, { notifier });
+function setup(notifier?: TaskNotifier, repo?: MemoryTaskRepository) {
+  app = testApp(undefined, { notifier, repo });
   const create = async (body: Record<string, unknown>) => {
     const res = await app.inject({ method: 'POST', url: '/tasks', payload: body });
     return res.json<{ id: string }>().id;
@@ -18,6 +20,21 @@ function setup(notifier?: TaskNotifier) {
   const patch = (id: string, body: Record<string, unknown>) =>
     app.inject({ method: 'PATCH', url: `/tasks/${id}`, payload: body });
   return { create, patch };
+}
+
+/** Answers after a delay, like a database, so that concurrent requests really overlap. */
+class SlowTaskRepository extends MemoryTaskRepository {
+  override async get(id: string) {
+    const result = await super.get(id);
+    await setTimeout(20);
+    return result;
+  }
+
+  override async update(...args: Parameters<MemoryTaskRepository['update']>) {
+    const result = await super.update(...args);
+    await setTimeout(20);
+    return result;
+  }
 }
 
 function fakeNotifier() {
@@ -61,6 +78,17 @@ describe('PATCH /tasks/:id notifies when a task is completed', () => {
     await patch(id, { status: 'done' });
 
     expect(taskCompleted).toHaveBeenCalledTimes(2);
+  });
+
+  it('notifies once when two requests complete the same task at the same time', async () => {
+    const { notifier, taskCompleted } = fakeNotifier();
+    const { create, patch } = setup(notifier, new SlowTaskRepository());
+    const id = await create({ title: 'Double click' });
+
+    const responses = await Promise.all([patch(id, { status: 'done' }), patch(id, { status: 'done' })]);
+
+    expect(responses.map((res) => res.statusCode)).toEqual([200, 200]);
+    expect(taskCompleted).toHaveBeenCalledTimes(1);
   });
 });
 

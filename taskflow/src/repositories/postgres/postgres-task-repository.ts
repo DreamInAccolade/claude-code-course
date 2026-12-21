@@ -1,6 +1,6 @@
 import type pg from 'pg';
 import type { NewTask, Task, TaskChanges, TaskFilter } from '../../domain/task.js';
-import type { TaskRepository } from '../task-repository.js';
+import type { TaskRepository, TaskUpdate } from '../task-repository.js';
 import { TASK_COLUMNS, toTask, type TaskRow } from './task-row.js';
 
 /** Postgres storage, used when DATABASE_URL is set (see docker-compose.yml). */
@@ -42,7 +42,7 @@ export class PostgresTaskRepository implements TaskRepository {
     return toTask(rows[0] as TaskRow);
   }
 
-  async update(id: string, changes: TaskChanges): Promise<Task | undefined> {
+  async update(id: string, changes: TaskChanges): Promise<TaskUpdate | undefined> {
     const sets: string[] = [];
     const values: unknown[] = [];
     for (const [field, column] of Object.entries(TASK_COLUMNS) as [keyof TaskChanges, string][]) {
@@ -51,13 +51,20 @@ export class PostgresTaskRepository implements TaskRepository {
         sets.push(`${column} = $${values.length}`);
       }
     }
-    if (sets.length === 0) return this.get(id);
+    if (sets.length === 0) {
+      const task = await this.get(id);
+      return task && { task, previousStatus: task.status };
+    }
     values.push(id);
-    const { rows } = await this.pool.query<TaskRow>(
-      `UPDATE tasks SET ${sets.join(', ')}, updated_at = now() WHERE id = $${values.length} RETURNING *`,
+    // FOR UPDATE: a concurrent update of the same task waits here, then reads the status we wrote.
+    const { rows } = await this.pool.query<TaskRow & { previous_status: Task['status'] }>(
+      `WITH previous AS (SELECT id, status FROM tasks WHERE id = $${values.length} FOR UPDATE)
+       UPDATE tasks SET ${sets.join(', ')}, updated_at = now()
+       FROM previous WHERE tasks.id = previous.id
+       RETURNING tasks.*, previous.status AS previous_status`,
       values,
     );
-    return rows[0] ? toTask(rows[0]) : undefined;
+    return rows[0] && { task: toTask(rows[0]), previousStatus: rows[0].previous_status };
   }
 
   async remove(id: string): Promise<boolean> {
