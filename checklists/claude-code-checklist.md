@@ -6,7 +6,7 @@ Work through it top to bottom for a new repository; use the last two sections ev
 - [ ] Claude Code installed and up to date (`claude --version`, `claude update`)
 - [ ] Signed in with the right account (`/status`)
 - [ ] `/doctor` shows no errors
-- [ ] Windows: Git for Windows installed (hooks and skills run in Git Bash)
+- [ ] Windows: Git for Windows recommended, not required (without it, Claude Code uses PowerShell; the course plugin's hooks and the `release-notes` skill need Git Bash)
 
 ## 2. Project memory
 - [ ] `CLAUDE.md` at the repo root, under ~200 lines, starting from a template in `templates/claude-md/`
