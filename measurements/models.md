@@ -19,7 +19,7 @@ Lecture 4.4. Run on 19 December 2026 with Claude Code 2.1.346, in headless mode,
 | Assignee | Add an optional `assignee` field: create, update, store, filter, tests. |
 | Pagination | Add `limit` and `offset` to `GET /tasks`, new response shape, update the tests. |
 
-The full prompts are in `prompts/4-4-model-tasks.md`.
+The full prompts are in [prompts/4-4-model-tasks.md](../prompts/4-4-model-tasks.md).
 
 ## Results
 

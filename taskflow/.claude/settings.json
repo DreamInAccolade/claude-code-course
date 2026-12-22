@@ -1,11 +1,47 @@
 {
   "permissions": {
     "allow": ["Bash(npm run *)", "PowerShell(npm run *)"],
-    "ask": ["Bash(git commit *)", "PowerShell(git commit *)"],
-    "deny": [
-      "Read(./.env)",
-      "Bash(git push *)",
-      "PowerShell(git push *)"
+    "deny": ["Read(./.env)", "Bash(git push *)", "PowerShell(git push *)"],
+    "ask": ["Bash(git commit *)", "PowerShell(git commit *)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/format.mjs"]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/block-dangerous.mjs"]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/tests-green.mjs"]
+          }
+        ]
+      }
     ]
+  },
+  "worktree": {
+    "baseRef": "head"
   }
 }

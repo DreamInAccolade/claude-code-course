@@ -1,0 +1,14 @@
+{
+  "name": "taskflow-market",
+  "description": "Claude Code plugins for the TaskFlow team.",
+  "owner": {
+    "name": "TaskFlow team"
+  },
+  "plugins": [
+    {
+      "name": "taskflow-team",
+      "source": "./plugins/taskflow-team",
+      "description": "The TaskFlow team setup: skills, agents and hooks."
+    }
+  ]
+}

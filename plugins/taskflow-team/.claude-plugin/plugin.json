@@ -1,0 +1,8 @@
+{
+  "name": "taskflow-team",
+  "version": "1.0.0",
+  "description": "The TaskFlow team setup: review and release-notes skills, reviewer and test-writer agents, and safety, formatting and test hooks.",
+  "author": {
+    "name": "TaskFlow team"
+  }
+}

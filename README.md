@@ -11,7 +11,8 @@ Code, prompts, exercises and templates for the Udemy course **Claude Code Course
 | `exercises/` | The graded exercises: statement, starting point and how to check your work |
 | `templates/` | The template pack: CLAUDE.md files, security profiles, skills, hooks, subagents, MCP server, GitHub Actions workflows and the team plugin |
 | `measurements/` | The real numbers behind the measured lectures: method, prompt, results |
-| `checklists/` | The Claude Code checklist, the legacy-project takeover checklist and the install troubleshooting sheet |
+| `checklists/` | The Claude Code checklist, the legacy-project takeover checklist, the install troubleshooting sheet, the model and effort table, and the agent decision grid |
+| `plugins/`, `.claude-plugin/` | The `taskflow-team` plugin and its marketplace, as built in lecture 11.2 |
 
 ## How to follow along
 

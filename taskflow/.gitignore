@@ -3,3 +3,4 @@ dist/
 coverage/
 .env
 CLAUDE.local.md
+.claude/settings.local.json
