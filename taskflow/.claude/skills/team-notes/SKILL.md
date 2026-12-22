@@ -1,8 +1,6 @@
 ---
 name: team-notes
-description: Error format for TaskFlow API responses.
-  Use when adding or changing an endpoint, or when the user asks
-  what an endpoint should return on an error.
+description: Notes
 ---
 
 # Error format for new TaskFlow endpoints
