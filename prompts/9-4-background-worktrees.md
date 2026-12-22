@@ -1,6 +1,6 @@
 # Lecture 9.4: Background agents and worktrees
 
-Start `claude` in `taskflow/`.
+Start `claude` in `taskflow/`. In the video the first try fails, because worktrees start from the remote's main branch. With this public repository you won't hit that error, and the fix, `worktree.baseRef` set to `head`, is already in `taskflow/.claude/settings.json`.
 
 ## Two agents at once
 

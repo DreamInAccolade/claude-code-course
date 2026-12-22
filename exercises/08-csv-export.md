@@ -53,4 +53,4 @@ The project's settings stop Claude from pushing. You push yourself.
 - [ ] The README explains the endpoint.
 - [ ] You read every line of the diff before you merged.
 
-Bonus: open the file in your spreadsheet, and check the accents.
+Bonus: open the file in your spreadsheet, and check the accents. Excel on Windows needs a UTF-8 byte order mark (`\uFEFF`) at the start of the file to read accents right.

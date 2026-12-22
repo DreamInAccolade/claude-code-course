@@ -1,6 +1,6 @@
 # Lecture 9.5: Three agents: research, implementation, review
 
-Start `claude` in `taskflow/`, with the `reviewer` agent from `templates/agents/` installed.
+The reviewer from the video is `taskflow/.claude/agents/reviewer.md` (on `main`). Start `claude` in `taskflow/`.
 
 ## The request
 

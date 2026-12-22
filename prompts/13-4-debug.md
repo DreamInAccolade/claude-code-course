@@ -1,6 +1,6 @@
 # Lecture 13.4: Debug a real bug, start to finish
 
-Start `claude` in `taskflow/`.
+Start from the tag `lecture-13-1`, then start `claude` in `taskflow/`.
 
 ## Reproduce, find the cause, fix, prove
 

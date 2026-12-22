@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: ['taskflow/**', '.github/workflows/release.yml']
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: v0.1.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build the image
+        run: docker build -t "taskflow:$VERSION" -t taskflow:latest taskflow
+      - name: Start it and check that it answers
+        run: |
+          docker run -d --name taskflow -p 3000:3000 "taskflow:$VERSION"
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3000/health
+      - name: Show the logs if it did not start
+        if: failure()
+        run: docker logs taskflow
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker save "taskflow:$VERSION" taskflow:latest | gzip > taskflow-image.tar.gz
+          gh release create "$VERSION" taskflow-image.tar.gz --target "$GITHUB_SHA" --title "TaskFlow $VERSION" --generate-notes

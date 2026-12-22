@@ -2,16 +2,16 @@
 
 Start `claude` in `taskflow/`.
 
-## Fill some context
-
-```text
-Explain how a request goes from the route to the database. Read the files you need, then answer in five lines.
-```
-
 ## See what fills the window
 
 ```text
 /context
+```
+
+## Fill some context
+
+```text
+Explain how a request goes from the route to the database. Read the files you need, then answer in five lines.
 ```
 
 ## Summarize, keeping what matters

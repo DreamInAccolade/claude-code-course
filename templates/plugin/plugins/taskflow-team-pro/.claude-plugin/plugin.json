@@ -1,5 +1,5 @@
 {
-  "name": "taskflow-team",
+  "name": "taskflow-team-pro",
   "displayName": "TaskFlow Team",
   "version": "1.0.0",
   "description": "Team toolkit for the TaskFlow API: review, endpoint, test and CI-fix skills, reviewer and test-writer agents, safety hooks, and the TaskFlow MCP server",

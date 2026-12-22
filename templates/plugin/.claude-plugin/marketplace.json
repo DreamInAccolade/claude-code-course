@@ -1,11 +1,11 @@
 {
-  "name": "taskflow-tools",
+  "name": "taskflow-templates",
   "description": "Internal Claude Code plugins for the TaskFlow team",
   "owner": { "name": "TaskFlow Team" },
   "plugins": [
     {
-      "name": "taskflow-team",
-      "source": "./plugins/taskflow-team",
+      "name": "taskflow-team-pro",
+      "source": "./plugins/taskflow-team-pro",
       "description": "Review, endpoint, test and CI-fix skills, reviewer and test-writer agents, safety hooks, and the TaskFlow MCP server"
     }
   ]

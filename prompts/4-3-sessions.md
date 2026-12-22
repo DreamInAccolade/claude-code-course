@@ -1,6 +1,6 @@
 # Lecture 4.3: Sessions: --continue, --resume, /rename, /branch
 
-Start `claude` in `taskflow/`.
+Continue from lecture 4.2 (tag `lecture-4-1`). Start `claude` in `taskflow/`.
 
 ## Name the session
 

@@ -1,4 +1,4 @@
-# Lecture 5.2: settings.json: allow, deny and ask rules
+# Lecture 5.2: settings.json: user, project, local; allow, deny and ask rules
 
 With the rules of `taskflow/.claude/settings.json` in place, start `claude` in `taskflow/`.
 

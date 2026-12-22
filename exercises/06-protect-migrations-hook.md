@@ -25,7 +25,7 @@ npm install
 
 ## Check your work
 
-First without Claude. Save this as `input.json`, with the real path of your clone. On Windows, double each backslash (`C:\\Users\\...\\migrations\\001_create_tasks.sql`): Claude Code sends Windows paths with backslashes, so your script must accept them.
+First without Claude. Save this as `input.json` outside the repository (or delete it after the test, so you don't commit it), with the real path of your clone. On Windows, double each backslash (`C:\\Users\\...\\migrations\\001_create_tasks.sql`): Claude Code sends Windows paths with backslashes, so your script must accept them.
 
 ```json
 { "tool_name": "Edit", "tool_input": { "file_path": "/path/to/taskflow/migrations/001_create_tasks.sql" } }

@@ -2,6 +2,15 @@
 
 Start `claude` in `taskflow/`.
 
+## First, create taskflow/CLAUDE.local.md (it is git-ignored)
+
+```markdown
+# My local notes (not committed)
+
+- My local Postgres listens on port 5433, not 5432.
+- I use PowerShell: give me PowerShell commands, not bash.
+```
+
 ## Prompt 1
 
 ```text

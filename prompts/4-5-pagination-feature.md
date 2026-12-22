@@ -1,6 +1,6 @@
-# Lecture 4.5: A complete feature (pagination) in 4 steps
+# Lecture 4.5: Demo: a complete feature (pagination) in 4 steps
 
-Start `claude` in `taskflow/`.
+Start from the tag `lecture-4-5` (search done, no pagination yet), then start `claude` in `taskflow/`.
 
 ## Step 1, explore (in plan mode)
 

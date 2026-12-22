@@ -1,6 +1,6 @@
 # Lecture 4.2: Checkpoints: /rewind, Esc Esc, restore code or conversation
 
-Continue the session of lecture 4.1, after the text search is built.
+Continue the session of lecture 4.1 (tag `lecture-4-1`), after the text search is built.
 
 ## The change you will regret
 

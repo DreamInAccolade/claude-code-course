@@ -16,16 +16,16 @@ Every prompt and command typed in the lectures, as text you can copy. One file p
 | [4-2-checkpoints.md](4-2-checkpoints.md) | 4.2 Checkpoints: /rewind, Esc Esc, restore code or conversation |
 | [4-3-sessions.md](4-3-sessions.md) | 4.3 Sessions: --continue, --resume, /rename, /branch |
 | [4-4-model-tasks.md](4-4-model-tasks.md) | 4.4 Measured: Opus, Sonnet and Haiku on 3 real tasks |
-| [4-5-pagination-feature.md](4-5-pagination-feature.md) | 4.5 A complete feature (pagination) in 4 steps |
-| [5-2-permission-rules.md](5-2-permission-rules.md) | 5.2 settings.json: allow, deny and ask rules |
-| [5-4-prompt-injection.md](5-4-prompt-injection.md) | 5.4 Real attack: a prompt injection hidden in a file |
+| [4-5-pagination-feature.md](4-5-pagination-feature.md) | 4.5 Demo: a complete feature (pagination) in 4 steps |
+| [5-2-permission-rules.md](5-2-permission-rules.md) | 5.2 settings.json: user, project, local; allow, deny and ask rules |
+| [5-4-prompt-injection.md](5-4-prompt-injection.md) | 5.4 Real attack: a prompt injection hidden in a file, and the defence |
 | [6-2-mcp-add.md](6-2-mcp-add.md) | 6.2 claude mcp add: stdio, HTTP, local, project and user scopes |
-| [6-3-mcp-servers.md](6-3-mcp-servers.md) | 6.3 MCP servers developers actually use |
+| [6-3-mcp-servers.md](6-3-mcp-servers.md) | 6.3 MCP servers developers actually use: GitHub, database, browser |
 | [6-4-mcp-oauth-context.md](6-4-mcp-oauth-context.md) | 6.4 OAuth, /mcp and tool search: keep the context small |
 | [6-5-own-mcp-server.md](6-5-own-mcp-server.md) | 6.5 Write your own MCP server in TypeScript |
 | [7-3-review-pr-skill.md](7-3-review-pr-skill.md) | 7.3 Build TaskFlow's /review-pr skill |
 | [7-4-advanced-skill.md](7-4-advanced-skill.md) | 7.4 Advanced skill: script, context: fork and paths |
-| [7-5-skill-not-triggering.md](7-5-skill-not-triggering.md) | 7.5 A skill that doesn't trigger: the real causes |
+| [7-5-skill-not-triggering.md](7-5-skill-not-triggering.md) | 7.5 A skill that doesn't trigger: the real causes and /reload-skills |
 | [8-2-hooks-events.md](8-2-hooks-events.md) | 8.2 Events, matchers and /hooks |
 | [8-3-hook-format.md](8-3-hook-format.md) | 8.3 Hook 1: format after every edit |
 | [8-4-hook-block.md](8-4-hook-block.md) | 8.4 Hook 2: block dangerous commands |

@@ -16,7 +16,7 @@ npm run db:up
 npm run db:migrate
 ```
 
-`mcp/server.ts` is the server from lecture 6.5. Use it as a model. The `pg` package is already installed, and so is `zod`, which describes the tool's input.
+`mcp/server.ts` is the server from lecture 6.5. Use it as a model. The `pg` package is already installed, and `zod`, which describes the tool's input, comes with the MCP SDK.
 
 ## Your task
 
@@ -42,4 +42,4 @@ npm run db:migrate
 
 - The server does not connect: run its command yourself in a terminal and read the error.
 - Claude Code doesn't see the new server: start a new session in `taskflow/`, then type `/mcp`.
-- Port 5432 is already used: stop the other Postgres, or change the port in `docker-compose.yml` and in both URLs.
+- Port 5432 is already used: stop the other Postgres, or change the port in `docker-compose.yml` and in both connection URLs: `DATABASE_URL` (in your shell or `.env`), and the read-only URL your server uses.

@@ -1,4 +1,4 @@
-# Lecture 6.3: MCP servers developers actually use
+# Lecture 6.3: MCP servers developers actually use: GitHub, database, browser
 
 Start `claude` in `taskflow/` with the docs server of lecture 6.2.
 

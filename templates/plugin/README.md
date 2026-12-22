@@ -1,13 +1,15 @@
-# taskflow-team plugin and marketplace
+# taskflow-team-pro plugin and marketplace
+
+A bigger, production-style example. The plugin built in lecture 11.2 is the smaller `taskflow-team`, in `plugins/` and `.claude-plugin/` at the root of the repository.
 
 This folder is a **plugin marketplace** (`.claude-plugin/marketplace.json`)
-holding one **plugin**, `taskflow-team`, that packages the team's Claude Code
+holding one **plugin**, `taskflow-team-pro`, that packages the team's Claude Code
 setup so everyone installs it with one command instead of copying files.
 
 ```
 plugin/                                   <- marketplace root (push this as its own repo)
-├── .claude-plugin/marketplace.json       <- marketplace "taskflow-tools"
-└── plugins/taskflow-team/
+├── .claude-plugin/marketplace.json       <- marketplace "taskflow-templates"
+└── plugins/taskflow-team-pro/
     ├── .claude-plugin/plugin.json        <- manifest, version, userConfig (API URL, token)
     ├── skills/                           <- review-pr, new-endpoint, write-tests, fix-ci
     ├── agents/                           <- reviewer, test-writer
@@ -18,8 +20,8 @@ plugin/                                   <- marketplace root (push this as its 
 
 | Component | Shows up as |
 | --- | --- |
-| Skills | `/taskflow-team:review-pr`, `/taskflow-team:new-endpoint`, `/taskflow-team:write-tests`, `/taskflow-team:fix-ci` |
-| Agents | `taskflow-team:reviewer`, `taskflow-team:test-writer` |
+| Skills | `/taskflow-team-pro:review-pr`, `/taskflow-team-pro:new-endpoint`, `/taskflow-team-pro:write-tests`, `/taskflow-team-pro:fix-ci` |
+| Agents | `taskflow-team-pro:reviewer`, `taskflow-team-pro:test-writer` |
 | Hooks | `block-dangerous-commands`, `protect-env-files`, `protect-applied-migrations` (PreToolUse), `inject-context-on-session-start` (SessionStart) |
 | MCP | `taskflow` server with `get_task` and `search_tasks` |
 
@@ -29,18 +31,18 @@ From a session:
 
 ```text
 /plugin marketplace add your-org/claude-plugins
-/plugin install taskflow-team@taskflow-tools
+/plugin install taskflow-team-pro@taskflow-templates
 ```
 
 Or from the shell (also works with a local path while you develop):
 
 ```bash
 claude plugin marketplace add ./templates/plugin
-claude plugin install taskflow-team@taskflow-tools
-claude plugin details taskflow-team     # lists skills, agents, hooks, MCP servers
+claude plugin install taskflow-team-pro@taskflow-templates
+claude plugin details taskflow-team-pro     # lists skills, agents, hooks, MCP servers
 ```
 
-Run `/plugin configure taskflow-team@taskflow-tools` in a session to set the
+Run `/plugin configure taskflow-team-pro@taskflow-templates` in a session to set the
 API URL and token (the token is stored in the system credential store).
 
 Make it automatic for a repo: commit this to the project's `.claude/settings.json`,
@@ -49,16 +51,16 @@ and teammates are offered the marketplace and plugin when they trust the folder:
 ```json
 {
   "extraKnownMarketplaces": {
-    "taskflow-tools": { "source": { "source": "github", "repo": "your-org/claude-plugins" } }
+    "taskflow-templates": { "source": { "source": "github", "repo": "your-org/claude-plugins" } }
   },
-  "enabledPlugins": { "taskflow-team@taskflow-tools": true }
+  "enabledPlugins": { "taskflow-team-pro@taskflow-templates": true }
 }
 ```
 
 ## Validate before you push
 
 ```bash
-claude plugin validate ./templates/plugin/plugins/taskflow-team   # the plugin
+claude plugin validate ./templates/plugin/plugins/taskflow-team-pro   # the plugin
 claude plugin validate ./templates/plugin                         # the marketplace
 ```
 

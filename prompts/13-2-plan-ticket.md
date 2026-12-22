@@ -1,6 +1,6 @@
 # Lecture 13.2: Plan the ticket with Plan Mode
 
-Start `claude` in `taskflow/`, in plan mode (Shift+Tab).
+Start from the tag `lecture-13-1`, then start `claude` in `taskflow/`, in plan mode (Shift+Tab).
 
 ## The plan
 

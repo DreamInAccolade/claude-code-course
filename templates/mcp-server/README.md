@@ -12,7 +12,7 @@ To reuse it for your own API, change `BASE_URL`/env names and the two
 `registerTool` calls in `src/index.ts` (about 40 lines of real logic).
 
 Built on the official MCP TypeScript SDK v2 (`@modelcontextprotocol/server`,
-the stable line that replaces the v1 `@modelcontextprotocol/sdk` package) and
+the stable line that replaces the v1 `@modelcontextprotocol/sdk` package; TaskFlow's own 18-line server, `taskflow/mcp/server.ts` from lecture 6.5, still uses v1, which keeps working) and
 Zod for input schemas. Node.js 20 or newer.
 
 ## Build

@@ -5,8 +5,8 @@ The 10 install errors you are most likely to meet, each with its fix. Find your 
 | # | What you see | Where | Jump to |
 | - | - | - | - |
 | 1 | `'claude' is not recognized` / `claude: command not found` | all | [PATH](#1-claude-is-not-recognized--command-not-found) |
-| 2 | `The token '&&' is not a valid statement separator` | Windows | [Wrong shell](#2-wrong-install-command-on-windows) |
-| 3 | `'irm' is not recognized as an internal or external command` | Windows | [Wrong shell](#2-wrong-install-command-on-windows) |
+| 2 | `The token '&&' is not a valid statement separator` | Windows | [Wrong shell](#2-3-wrong-install-command-on-windows) |
+| 3 | `'irm' is not recognized as an internal or external command` | Windows | [Wrong shell](#2-3-wrong-install-command-on-windows) |
 | 4 | `syntax error near unexpected token '<'` or HTML in the output | all | [HTML instead of a script](#4-the-install-script-returns-html) |
 | 5 | `running scripts is disabled on this system` | Windows, npm | [Execution policy](#5-running-scripts-is-disabled-on-this-system) |
 | 6 | `The process cannot access the file` | Windows | [Locked download](#6-the-process-cannot-access-the-file) |
@@ -37,7 +37,7 @@ Test-Path "$env:USERPROFILE\.local\bin\claude.exe"
 
 # 2. Add its folder to your user PATH (permanent, do it once)
 $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
-[Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
+[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
 ```
 
 Then open a **new** terminal and run `claude --version`.
@@ -61,7 +61,7 @@ Still not found?
 - A terminal that was already open keeps its old PATH. Open a new one.
 - A terminal inside an editor (VS Code, IntelliJ) takes its PATH from the editor. Quit and reopen the editor.
 
-## 2. Wrong install command on Windows
+## 2-3. Wrong install command on Windows
 
 Windows has two shells, and each has its own install command. Look at your prompt: `PS C:\>` is PowerShell, `C:\>` without `PS` is CMD.
 

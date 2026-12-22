@@ -1,6 +1,6 @@
 # Lecture 13.5: Review, pull request, green CI, deploy
 
-Start `claude` in `taskflow/` on the branch `feat/tf-42-webhooks`.
+Start from the branch `demo/13-5-start` (the result is `demo/13-5-end`). The pull request, CI and release run on GitHub, so do this part in your own fork: copy `templates/github-actions/taskflow-ci.yml` and `taskflow-release.yml` into `.github/workflows/`. `taskflow/Dockerfile` builds the image. Write a short pull request description in `pr.md` first. Start `claude` in `taskflow/`.
 
 ## Review
 
@@ -19,7 +19,7 @@ Fix the two findings to fix before merging, each with a test. I'm on the branch.
 ```bash
 git commit -am 'fix(webhooks): close the review findings'
 git push -u origin feat/tf-42-webhooks
-gh pr create --title 'TF-42: webhooks when a task is done' --body-file ../pr.md
+gh pr create --title 'TF-42: webhooks when a task is done' --body-file pr.md
 gh pr checks --watch
 ```
 

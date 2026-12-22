@@ -1,6 +1,6 @@
 # Lecture 3.2: /init, then rewrite CLAUDE.md by hand
 
-Start `claude` in `taskflow/`.
+Start from the tag `lecture-3-2` (TaskFlow without a CLAUDE.md), then start `claude` in `taskflow/`.
 
 ## Generate a first CLAUDE.md
 

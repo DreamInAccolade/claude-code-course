@@ -1,6 +1,6 @@
 # Lecture 13.6: Take over a legacy project in 30 minutes
 
-Any project you don't know (the lecture uses a public open-source repository). Read-only: start in plan mode.
+Any project you don't know. The lecture uses NeDB, a small open-source database for Node: `git clone https://github.com/louischatriot/nedb.git`. Use Node 22 or older with it, as Claude warns in the video. Read-only: start in plan mode.
 
 ## Start
 

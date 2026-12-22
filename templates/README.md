@@ -3,7 +3,7 @@
 Copy-ready Claude Code configuration for real projects. Everything is generic;
 TaskFlow (TypeScript, Fastify 5, Vitest, Postgres) is used only where a
 concrete example helps. Checked against the Claude Code docs at
-code.claude.com/docs (Claude Code 2.1.34x, December 2026).
+code.claude.com/docs (Claude Code 2.1, December 2026).
 
 Paths in "Goes to" are relative to your project root unless they start with `~`.
 
@@ -41,8 +41,10 @@ Paths in "Goes to" are relative to your project root unless they start with `~`.
 | `github-actions/claude-pr-review.yml` | Review on every PR with inline comments | `.github/workflows/` |
 | `github-actions/claude-fix-ci.yml` | On failed CI, propose a fix PR | `.github/workflows/` |
 | `github-actions/claude-release-notes.yml` | Notes for each `v*` tag into the GitHub release | `.github/workflows/` |
+| `github-actions/taskflow-ci.yml` | TaskFlow's checks on every pull request: format, lint, types, tests, build (lecture 13.5) | `.github/workflows/` |
+| `github-actions/taskflow-release.yml` | On merge to main: build the Docker image, check it answers, publish a release (lecture 13.5; uses `taskflow/Dockerfile`) | `.github/workflows/` |
 | **Plugin** ([README](plugin/README.md)) | | |
-| `plugin/` | Marketplace `taskflow-tools` with plugin `taskflow-team` (skills, agents, hooks, MCP) | its own git repo; install with `/plugin marketplace add` + `/plugin install` |
+| `plugin/` | Marketplace `taskflow-templates` with plugin `taskflow-team-pro` (skills, agents, hooks, MCP) | its own git repo; install with `/plugin marketplace add` + `/plugin install` |
 
 ## Suggested order for a new project
 

@@ -1,6 +1,6 @@
 # Lecture 11.2: Package TaskFlow as a team plugin
 
-Start `claude` in `taskflow/`. The finished plugin is also in `templates/plugin/`.
+Start `claude` in `taskflow/`. The result is on `main`: `plugins/taskflow-team/` and `.claude-plugin/marketplace.json`. (`templates/plugin/` is a different, bigger example: `taskflow-team-pro`.)
 
 ## Build the plugin and its marketplace
 

@@ -14,9 +14,10 @@ irm https://claude.ai/install.ps1 | iex
 curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-## If the installer says the folder is not in your PATH
+## If the installer says the folder is not in your PATH (the same three lines as in `checklists/install-troubleshooting.md`)
 
 ```powershell
+Test-Path "$env:USERPROFILE\.local\bin\claude.exe"
 $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
 [Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
 ```

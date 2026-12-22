@@ -1,6 +1,12 @@
 # Lecture 4.1: Plan Mode: explore and propose before touching code
 
-Start `claude` in `taskflow/`, then press Shift+Tab until the mode bar says plan mode.
+Start from the tag `lecture-4-1`. In `taskflow/`, start Claude Code in plan mode, or start it normally and press Shift+Tab until the mode bar says plan mode.
+
+## Start in plan mode
+
+```bash
+claude --permission-mode plan
+```
 
 ## The request
 
