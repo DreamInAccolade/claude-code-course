@@ -1,1 +1,8 @@
-{"name":"taskflow-team","version":"1.0.0","description":"TaskFlow team setup","author":{"name":"Your team"}}
+{
+  "name": "taskflow-team",
+  "version": "1.0.0",
+  "description": "TaskFlow team setup",
+  "author": {
+    "name": "Your team"
+  }
+}
