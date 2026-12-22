@@ -3,7 +3,7 @@ name: new-endpoint
 description: Add a new REST endpoint end to end - route with request/response schema, service logic, database access, a migration if the schema changes, and tests - following the project's existing patterns. Use when the user asks to add, create or expose an endpoint, route or API operation for a resource.
 argument-hint: '<METHOD> <path> [what it does]'
 arguments: [method, path]
-allowed-tools: Read Grep Glob Bash(npm test *) Bash(npx vitest *) Bash(npm run lint *) Bash(npm run typecheck *)
+allowed-tools: Read Grep Glob Bash(npm test *) Bash(npx vitest *) Bash(npm run *) PowerShell(npm test *) PowerShell(npx vitest *) PowerShell(npm run *)
 ---
 
 # Add endpoint: $method $path
@@ -32,7 +32,7 @@ ask before writing code. List your assumptions in one short message.
 4. **Service** (only if the project has a service layer): business rules; no HTTP objects in here.
 5. **Route**: schema for params, query, body and response; thin handler that
    calls the service; register it next to the related routes.
-6. **Docs**: update the OpenAPI/README section if the project has one.
+6. **Docs**: add the endpoint to the API table in `README.md`.
 
 See [example-fastify.md](example-fastify.md) for a compact reference
 implementation in the TaskFlow style (Fastify 5 + Vitest).
@@ -43,7 +43,11 @@ Run the focused tests, then the full gate:
 
 ```
 npx vitest run <the test file>
-npm run lint && npm run typecheck && npm test
+npm run format
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
 ```
 
 ## 4. Report
